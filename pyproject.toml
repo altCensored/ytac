@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ytac"
-version = "2026.12.26.2"
+version = "2026.12.26.3"
 description = "YouTube archive companion — track channels and videos in PostgreSQL"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -34,7 +34,7 @@ markers = [
 addopts = "-v"
 
 [tool.bumpversion]
-current_version = "2026.12.26.2"
+current_version = "2026.12.26.3"
 parse = "(?P<year>\\d+)\\.(?P<month>\\d+)\\.(?P<day>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{year}.{month}.{day}.{patch}"]
 commit = true
