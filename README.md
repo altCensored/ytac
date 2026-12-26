@@ -23,7 +23,7 @@ pip install -e ".[cli]"          # add ,dev for pytest
 ```
 
 To get just the models, e.g. for the web app:
-`pip install "ytac @ git+https://github.com/altCensored/ytac.git@v<version>"`
+`pip install "ytac @ git+https://github.com/altCensored/ytac.git@<commit>"`
 
 ## Database setup
 
@@ -109,9 +109,7 @@ The sync and maint services read their settings from `/opt/altcen/ytac.env`. Cop
 
 ## Documentation
 
-Project documents are in `.claude/docs/`: `MAINTENANCE.md`, `CUTOVER_RUNBOOK.md`,
-`YTAC_CUTOVER.md`, `YTSYNCAC_COMPARISON.md`, `UPLOADS.md`, `DBASE_PLAN.md`,
-`IMPROVEMENTS.md`, `LIVE_STATUS.md` and `YTDLP_INNERTUBE_METADATA.md`.
+Project documents are in `.claude/docs/`: `IMPROVEMENTS.md` and `YTDLP_INNERTUBE_METADATA.md`.
 
 ## Tests
 
