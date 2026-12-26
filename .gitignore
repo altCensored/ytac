@@ -1,0 +1,10 @@
+build/
+.idea
+*.pyc
+.env
+.venv/
+*.egg-info/
+.claude/plans/
+.claude/HANDOVER-*.md
+.coverage
+.claude/ARCHIVE-HANDOVER-*.md

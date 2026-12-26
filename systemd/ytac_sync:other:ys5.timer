@@ -1,0 +1,11 @@
+[Unit]
+Description=ytac_sync@other:ys5.timer
+
+[Timer]
+Unit=ytac_sync@other:ys5.service
+OnCalendar=*-*-* 12:00:00 UTC
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

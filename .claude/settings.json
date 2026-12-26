@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -m pytest tests -q --ignore=tests/integration*)",
+      "Bash(.venv/bin/python import_from_altcen.py service=altc-www service=ytac-test-orcl-rw *)",
+      "Bash(git checkout master*)",
+      "Bash(git merge*)",
+      "Bash(git push*)",
+      "Bash(psql service=altc-orcl *)",
+      "Bash(psql service=altc-www *)",
+      "Bash(psql service=ytac-orcl *)",
+      "Bash(psql service=ytac-test-orcl *)",
+      "Bash(psql service=ytac-test-orcl-rw *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git push*)",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 -B .claude/hooks/bump_version.py",
+            "timeout": 120,
+            "statusMessage": "Bumping version and tagging"
+          }
+        ]
+      }
+    ]
+  }
+}

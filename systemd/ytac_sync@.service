@@ -1,0 +1,20 @@
+# ytac sync for one shard, as yt-syncac's yts_sync@.service on www.
+# Instance: <shard>:<yt user>, e.g. ytac_sync@A:ys1.service. The yt user only picks yt-dlp's
+# cache directory: yt-syncac's -yu sets XDG_CACHE_HOME=~<yt user>/.cache, and as the ys* users
+# don't exist that stays a relative path, so the caches are really /tmp/~ys<n>/.cache. Same here.
+[Unit]
+Description=ytac sync %I
+After=postgresql.service
+Requires=network-online.target
+After=syslog.target
+After=network-online.target
+Wants=bgutil-pot.service
+After=bgutil-pot.service
+OnFailure=status-email-admin@%n.service
+
+[Service]
+EnvironmentFile=/opt/altcen/ytac.env
+User=root
+Group=root
+WorkingDirectory=/tmp
+ExecStart=/bin/bash -c 'SHARD=$(echo %i | cut -d : -f 1); YU=$(echo %i | cut -d : -f 2); export XDG_CACHE_HOME="/tmp/~$YU/.cache"; exec /usr/local/bin/ytac sync --shard $SHARD'

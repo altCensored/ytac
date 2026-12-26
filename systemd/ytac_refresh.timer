@@ -1,0 +1,11 @@
+[Unit]
+Description=run ytac refresh every morning at 03:30
+
+[Timer]
+Unit=ytac_refresh.service
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytac"
+version = "2026.12.26.1"
+description = "YouTube archive companion — track channels and videos in PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy>=2.1",
+    "psycopg>=3.1",
+]
+
+[project.scripts]
+ytac = "ytac.cli:main"
+
+[project.optional-dependencies]
+cli = ["yt-dlp[default]"]
+import = ["psycopg2"]
+dev = ["pytest>=8", "pytest-cov"]
+
+# list the package: without it, setuptools' flat-layout discovery also finds systemd/ and fails
+# ("Multiple top-level packages discovered", every release from v2026.10.28.14 to v2026.10.29.2)
+[tool.setuptools.packages.find]
+include = ["ytac*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: talks to real outside services (YouTube, Data API, RSS); skipped unless YTAC_LIVE_TESTS=1",
+]
+addopts = "-v"
+
+[tool.bumpversion]
+current_version = "2026.12.26.1"
+parse = "(?P<year>\\d+)\\.(?P<month>\\d+)\\.(?P<day>\\d+)\\.(?P<patch>\\d+)"
+serialize = ["{year}.{month}.{day}.{patch}"]
+commit = true
+tag = false
+commit_args = "--no-verify"
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'

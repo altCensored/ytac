@@ -1,0 +1,10 @@
+[Unit]
+Description=ytac_wayback@Q.timer
+
+[Timer]
+Unit=ytac_wayback@Q.service
+OnCalendar=*-*-* 1:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

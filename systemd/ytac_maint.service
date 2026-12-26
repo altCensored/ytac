@@ -1,0 +1,21 @@
+# ytac maintenance, ytac's half of yt-syncac's ytsmaint.service on www (checklive). ytsmaint also
+# runs checkdel_video (ytac-archive_maint: maint deleted), fixdate (not ported: nothing left for it
+# to fix, 2026-10-28) and fixthumb; add fixthumb's ytac equivalent here if it is ported. Runs at 02:30, after ytac-archive_maint (02:00), to keep
+# ytsmaint's order (checkdel_video, then checklive).
+[Unit]
+Description=ytac maintenance tasks (maint live, maint yt)
+After=network-online.target
+Wants=network-online.target
+OnFailure=status-email-admin@%n.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/altcen/ytac.env
+User=root
+Group=root
+WorkingDirectory=/tmp
+ExecStart=/usr/local/bin/ytac maint live
+# Daily Data API existence check of every channel not yet deleted: channels missing from the API
+# are checked with InnerTube (sources.confirm_deleted) and marked deleted if gone (covers disabled
+# channels; replaces checkdel_source). Metadata refresh is due every YTAC_MAINT_INTERVAL.
+ExecStart=/usr/local/bin/ytac maint yt

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run ytac maintenance tasks daily at 02:30
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 UTC
+AccuracySec=1s
+Persistent=true
+Unit=ytac_maint.service
+
+[Install]
+WantedBy=timers.target

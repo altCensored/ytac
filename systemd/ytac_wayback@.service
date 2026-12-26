@@ -1,0 +1,17 @@
+# Search the Wayback Machine for videos ytac lacks (rows only, nothing is uploaded), for the due
+# channels of one shard. Instance: the shard, e.g. ytac_wayback@A.service. A channel is claimed
+# before it is searched, so a shard can run on more than one node.
+[Unit]
+Description=ytac wayback sync %i
+Requires=network-online.target
+After=network-online.target
+OnFailure=status-email-admin@%n.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/altcen/ytac.env
+User=root
+Group=root
+WorkingDirectory=/tmp
+TimeoutStartSec=0
+ExecStart=/usr/local/bin/ytac wayback sync --shard %i

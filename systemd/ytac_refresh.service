@@ -1,0 +1,20 @@
+# Refresh the materialized views, as pgsync.service on www: empty the page-view counter, refresh
+# the MVs, then flush the web app's Redis page cache (DB 1 only: DB 0 holds the API credit
+# counters, so never flush it). Runs as postgres over the local socket
+# (peer auth), like pgsync; adjust the database name if it isn't ytac.
+[Unit]
+Description=ytac refresh (REFRESH MATERIALIZED VIEW CONCURRENTLY)
+After=postgresql.service
+After=network.target
+OnFailure=status-email-admin@%n.service
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+WorkingDirectory=/var/lib/postgresql
+TimeoutStartSec=0
+ExecStart=/usr/bin/psql -d ytac -c "TRUNCATE counter"
+ExecStart=/usr/local/bin/ytac --db postgresql:///ytac refresh
+ExecStopPost=-/usr/bin/redis-cli -n 1 FLUSHDB
+Restart=no
